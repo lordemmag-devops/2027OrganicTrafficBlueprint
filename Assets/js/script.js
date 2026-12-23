@@ -1,10 +1,29 @@
-
 /* =========================================
    2027 FAST-START SALES PAGE
    JavaScript functionality
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
+
+    // Remove emoji and decorative symbol characters for a mature visual style.
+    const emojiAndSymbolPattern = /[\p{Extended_Pictographic}\u2600-\u27BF\uFE0F\u200D]/gu;
+
+    const textNodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+
+    while (textNodes.nextNode()) {
+        const node = textNodes.currentNode;
+        if (node.nodeType === Node.TEXT_NODE) {
+            node.textContent = node.textContent.replace(emojiAndSymbolPattern, "").replace(/^[\s]+|[\s]+$/g, "");
+        }
+    }
+
+    document.querySelectorAll(
+        ".logo-icon, .solution-icon, .cover-icon, .bonus-icon, .folder-icon, " +
+        ".audience-box-icon, .final-cta-icon, .timeline-footer > span, .hero-label > span, " +
+        ".problem-card > span, .floating-star"
+    ).forEach(function (element) {
+        element.style.display = "none";
+    });
 
     // =====================================
     // MOBILE NAVIGATION
